@@ -1,0 +1,48 @@
+{
+  "name": "timetracker-frontend",
+  "version": "1.0.0",
+  "description": "Frontend assets for TimeTracker",
+  "main": "index.js",
+  "scripts": {
+    "generate:icons": "node scripts/generate-icons.js",
+    "install:all": "npm install && npm install -D tailwindcss postcss autoprefixer",
+    "copy:vendor": "node scripts/copy-vendor.mjs",
+    "build:css": "tailwindcss -i ./app/static/src/input.css -o ./app/static/dist/output.css --watch",
+    "build:css:once": "tailwindcss -i ./app/static/src/input.css -o ./app/static/dist/output.css",
+    "build:js": "node scripts/build-js.mjs",
+    "watch:js": "node scripts/build-js.mjs --watch",
+    "build:docker": "npm run build:css:once && npm run copy:vendor && npm run build:js",
+    "build:assets": "npm run build:docker"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@playwright/test": "^1.61.1",
+    "autoprefixer": "^10.4.16",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.4.31",
+    "sharp": "^0.35.3",
+    "tailwindcss": "3.4.19",
+    "to-ico": "^1.1.4"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/inter": "^5.0.16",
+    "@fortawesome/fontawesome-free": "7.3.1",
+    "@simonwep/pickr": "1.10.3",
+    "@toast-ui/editor": "3.2.3",
+    "animejs": "4.5.0",
+    "chart.js": "4.6.2",
+    "cmdk": "^1.1.1",
+    "codemirror": "5.65.21",
+    "flatpickr": "4.6.13",
+    "frappe-gantt": "1.2.2",
+    "fullcalendar": "7.1.5",
+    "konva": "10.11.0",
+    "socket.io-client": "4.8.4",
+    "sortablejs": "1.15.7",
+    "temporal-polyfill": "1.0.8"
+  }
+}
